@@ -13,7 +13,20 @@
           "package_name": "com.example.ridefeedpro"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "824148466297-6akvjihqsurlcqqbvo35kmbv87bkld48.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.ridefeedpro",
+            "certificate_hash": "278a85c96612dac25de3f8010839f9ffdb1b55e7"
+          }
+        },
+        {
+          "client_id": "824148466297-ss1233s5rhnbo4lpjltsk5510a4olme8.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyA8y7QyFIhbET_QLTeekGFJnw936MeS5K0"
@@ -21,26 +34,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:824148466297:android:5f2fdb3e0e37868af592a8",
-        "android_client_info": {
-          "package_name": "com.lifeassist.lifeassist"
-        }
-      },
-      "oauth_client": [],
-      "api_key": [
-        {
-          "current_key": "AIzaSyA8y7QyFIhbET_QLTeekGFJnw936MeS5K0"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "824148466297-ss1233s5rhnbo4lpjltsk5510a4olme8.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "824148466297-s8keum3371ftl7utvk5iq1nq3dt8ias6.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.lifeassist.lifeassist"
+              }
+            }
+          ]
         }
       }
     }

@@ -8,7 +8,7 @@ class FirebaseAuthSource {
 
     fun login(email: String, pass: String, cb: (Boolean, String?) -> Unit) {
         auth.signInWithEmailAndPassword(email, pass)
-            .addOnCompleteListener {task ->
+            .addOnCompleteListener { task ->
                 if (task.isSuccessful) cb(true, null)
                 else cb(false, task.exception?.message)
             }
@@ -16,7 +16,7 @@ class FirebaseAuthSource {
 
     fun signup(email: String, pass: String, cb: (Boolean, String?) -> Unit) {
         auth.createUserWithEmailAndPassword(email, pass)
-            .addOnCompleteListener {task->
+            .addOnCompleteListener { task ->
                 if (task.isSuccessful) cb(true, null)
                 else cb(false, task.exception?.message)
             }

@@ -69,8 +69,15 @@
             android:text="Login"
             android:textAllCaps="false"
             android:layout_marginTop="24dp"/>
+        <Button
+            android:id="@+id/googleBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Continue with Google"
+            android:layout_marginTop="16dp"/>
 
     </LinearLayout>
+
 
     <!-- Signup fixed at bottom -->
     <TextView
@@ -84,5 +91,6 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>
