@@ -22,18 +22,18 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Welcome Back"
-            android:textSize="28sp"
-            android:textStyle="bold"
-            android:textColor="@android:color/black"/>
+            android:text="@string/auth_welcome_back"
+            android:textAppearance="?attr/textAppearanceHeadlineMedium"
+            android:textColor="@android:color/black"
+            android:textStyle="bold" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Login to continue"
-            android:textSize="14sp"
-            android:textColor="#666666"
-            android:layout_marginTop="8dp"/>
+            android:layout_marginTop="8dp"
+            android:text="@string/auth_login_subtitle"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:textColor="#666666" />
 
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
@@ -44,7 +44,7 @@
                 android:id="@+id/email"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Email"
+                android:hint="@string/auth_email_hint"
                 android:inputType="textEmailAddress"/>
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -58,23 +58,27 @@
                 android:id="@+id/password"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Password"
+                android:hint="@string/auth_password_hint"
                 android:inputType="textPassword"/>
         </com.google.android.material.textfield.TextInputLayout>
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/loginBtn"
+            style="@style/Widget.Material3.Button"
             android:layout_width="match_parent"
             android:layout_height="50dp"
-            android:text="Login"
-            android:textAllCaps="false"
-            android:layout_marginTop="24dp"/>
-        <Button
+            android:layout_marginTop="24dp"
+            android:text="@string/auth_login"
+            android:textAllCaps="false" />
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/googleBtn"
+            style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Continue with Google"
-            android:layout_marginTop="16dp"/>
+            android:layout_marginTop="16dp"
+            android:text="@string/auth_continue_google"
+            android:textAllCaps="false" />
 
     </LinearLayout>
 
@@ -84,7 +88,7 @@
         android:id="@+id/goSignup"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Don't have an account? Sign up"
+        android:text="@string/auth_go_signup"
         android:textSize="14sp"
         android:textColor="@android:color/black"
         android:layout_marginBottom="20dp"

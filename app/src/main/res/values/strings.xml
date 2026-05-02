@@ -1,3 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">RideFeed Pro</string>
+
+    <!-- Main feed -->
+    <string name="search_posts_hint">Search posts</string>
+    <string name="action_create_post">Create post</string>
+
+    <!-- Post item -->
+    <string name="post_caption_placeholder">Caption</string>
+
+    <!-- Create post -->
+    <string name="create_post_pick_image">Pick image</string>
+    <string name="create_post_caption_hint">Write a caption</string>
+    <string name="create_post_upload">Upload post</string>
+
+    <!-- Splash -->
+    <string name="content_desc_app_logo">App logo</string>
+
+    <!-- Auth -->
+    <string name="auth_welcome_back">Welcome back</string>
+    <string name="auth_login_subtitle">Sign in to continue</string>
+    <string name="auth_email_hint">Email</string>
+    <string name="auth_password_hint">Password</string>
+    <string name="auth_login">Log in</string>
+    <string name="auth_continue_google">Continue with Google</string>
+    <string name="auth_go_signup">Don\'t have an account? Sign up</string>
+    <string name="auth_create_account_title">Create account</string>
+    <string name="auth_sign_up">Sign up</string>
+    <string name="auth_go_login">Already have an account? Log in</string>
 </resources>

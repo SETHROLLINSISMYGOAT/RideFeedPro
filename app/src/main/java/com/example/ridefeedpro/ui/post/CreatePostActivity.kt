@@ -7,6 +7,7 @@ import android.widget.*
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import com.example.ridefeedpro.R
+import com.example.ridefeedpro.data.local.AppDatabase
 import com.example.ridefeedpro.data.remote.PostFirestoreSource
 import com.example.ridefeedpro.data.remote.StorageSource
 import com.example.ridefeedpro.data.repository.PostRepository
@@ -16,10 +17,7 @@ class CreatePostActivity : AppCompatActivity() {
 
     private lateinit var imageUri: Uri
 
-    private val repository = PostRepository(
-        PostFirestoreSource(),
-        StorageSource()
-    )
+    private lateinit var repository: PostRepository
 
     private val launcher = registerForActivityResult(
         ActivityResultContracts.GetContent()
@@ -33,6 +31,12 @@ class CreatePostActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_create_post)
+
+        repository = PostRepository(
+            PostFirestoreSource(),
+            StorageSource(),
+            AppDatabase.getDatabase(this).postDao()
+        )
 
         val pickImageBtn = findViewById<Button>(R.id.pickImageBtn)
         val uploadBtn = findViewById<Button>(R.id.uploadBtn)

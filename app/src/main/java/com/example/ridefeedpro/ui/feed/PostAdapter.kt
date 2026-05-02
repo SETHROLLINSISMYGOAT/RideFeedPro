@@ -28,6 +28,11 @@ class PostAdapter(private val list: MutableList<Post>) :
         list.addAll(newPosts)
         notifyDataSetChanged()
     }
+    fun addPosts(newPosts: List<Post>) {
+        val start = list.size
+        list.addAll(newPosts)
+        notifyItemRangeInserted(start, newPosts.size)
+    }
 
     override fun onBindViewHolder(holder: PostViewHolder, position: Int) {
         val post = list[position]

@@ -1,36 +1,47 @@
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:padding="@dimen/padding_screen_horizontal">
 
     <ImageView
         android:id="@+id/previewImage"
         android:layout_width="match_parent"
-        android:layout_height="200dp"
-        android:background="#DDD"
-        android:scaleType="centerCrop"/>
+        android:layout_height="@dimen/post_image_height"
+        android:background="?attr/colorSurfaceVariant"
+        android:contentDescription="@string/create_post_pick_image"
+        android:scaleType="centerCrop" />
 
-    <Button
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/pickImageBtn"
+        style="@style/Widget.Material3.Button.OutlinedButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Pick Image"
-        android:layout_marginTop="12dp"/>
+        android:layout_marginTop="@dimen/margin_section"
+        android:text="@string/create_post_pick_image" />
 
-    <EditText
-        android:id="@+id/caption"
+    <com.google.android.material.textfield.TextInputLayout
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Write caption"
-        android:layout_marginTop="12dp"/>
+        android:layout_marginTop="@dimen/margin_section"
+        android:hint="@string/create_post_caption_hint">
 
-    <Button
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textCapSentences|textMultiLine"
+            android:minLines="2" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/uploadBtn"
+        style="@style/Widget.Material3.Button"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Upload Post"
-        android:layout_marginTop="16dp"/>
+        android:layout_marginTop="@dimen/margin_section"
+        android:text="@string/create_post_upload" />
 
 </LinearLayout>
