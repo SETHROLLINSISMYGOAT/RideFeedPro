@@ -104,5 +104,8 @@ class PostRepository(
             }
         }
     }
+    fun listenPosts(cb: (List<Post>) -> Unit) {
+        source.listenPosts(cb)
+    }
 
 }

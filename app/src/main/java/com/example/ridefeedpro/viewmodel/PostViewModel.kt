@@ -20,6 +20,9 @@ class PostViewModel(val repo: PostRepository) : ViewModel() {
     fun getPostsOfflineFirst(cb: (List<Post>) -> Unit) {
         repo.getPostsOfflineFirst(cb)
     }
+    fun listenPosts(cb: (List<Post>) -> Unit) {
+        repo.listenPosts(cb)
+    }
 
     fun getPostsSynced(cb: (List<Post>) -> Unit) {
         repo.getPostsSynced(cb)

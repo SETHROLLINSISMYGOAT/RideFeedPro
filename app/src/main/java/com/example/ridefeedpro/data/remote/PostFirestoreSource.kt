@@ -78,5 +78,24 @@ class PostFirestoreSource {
             .addOnFailureListener {
                 cb(emptyList(), it.message)
             }
+
+    }
+    fun listenPosts(cb: (List<Post>) -> Unit) {
+
+        db.collection("posts")
+            .addSnapshotListener { value, _ ->
+
+                val posts = mutableListOf<Post>()
+
+                value?.documents?.forEach {
+
+                    val post = it.toObject(Post::class.java)
+
+                    if (post != null)
+                        posts.add(post)
+                }
+
+                cb(posts)
+            }
     }
 }
