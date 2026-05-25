@@ -1,0 +1,18 @@
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <org.osmdroid.views.MapView
+        android:id="@+id/map"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+
+    <Button
+        android:id="@+id/requestRideBtn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Request Ride"
+        android:layout_gravity="bottom"/>
+
+</FrameLayout>
