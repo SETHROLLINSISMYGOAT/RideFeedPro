@@ -1,25 +1,23 @@
-name: Android Build
-
-on:
-  push:
-    branches:
-      - master
-
+name: FinSecure CI
+on: [push, pull_request]
 jobs:
-
-  build:
-
+  test:
     runs-on: ubuntu-latest
-
     steps:
-
       - uses: actions/checkout@v4
 
-      - name: Setup Java
-        uses: actions/setup-java@v4
+      - name: set up JDK 17
+        uses: actions/setup-java@v3
         with:
-          distribution: 'temurin'
           java-version: '17'
+          distribution: 'temurin'
 
-      - name: Build APK
-        run: ./gradlew assembleDebug
+      - name: Create Gradle Properties
+        run: |
+          echo "android.useAndroidX=true" >> gradle.properties
+          echo "android.enableJetifier=true" >> gradle.properties
+
+      - name: Build and Test
+        run: ./gradlew assembleDebug test
+        env:
+          ORG_GRADLE_PROJECT_GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}"
