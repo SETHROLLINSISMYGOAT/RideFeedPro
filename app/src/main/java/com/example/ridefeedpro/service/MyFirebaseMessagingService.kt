@@ -16,17 +16,14 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         val title = message.notification?.title ?: "RideFeed"
         val body = message.notification?.body ?: ""
 
-        val manager =
-            getSystemService(NOTIFICATION_SERVICE) as NotificationManager
+        val manager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-
             val channel = NotificationChannel(
                 "ridefeed",
                 "RideFeed Notifications",
                 NotificationManager.IMPORTANCE_HIGH
             )
-
             manager.createNotificationChannel(channel)
         }
 

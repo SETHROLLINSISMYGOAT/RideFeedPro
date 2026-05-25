@@ -41,6 +41,8 @@ class LoginActivity : AppCompatActivity() {
         setContentView(R.layout.activity_login)
         auth = FirebaseAuth.getInstance()
 
+        // Sign out any existing sessions to prevent auto-login
+        FirebaseAuth.getInstance().signOut()
 
         authViewModel = AuthViewModel(AuthRepository(FirebaseAuthSource()))
         val email = findViewById<EditText>(R.id.email)
@@ -54,6 +56,8 @@ class LoginActivity : AppCompatActivity() {
             .build()
 
         googleClient = GoogleSignIn.getClient(this, gso)
+        // Sign out to clear cached account
+        googleClient.signOut()
 
         login.setOnClickListener {
             val emailText = email.text.toString()
@@ -136,6 +140,7 @@ class LoginActivity : AppCompatActivity() {
                                     email = firebaseUser.email ?: "",
                                     name = firebaseUser.displayName ?: "",
                                     image = firebaseUser.photoUrl?.toString() ?: "",
+                                    userType = "rider",
                                     createdAt = System.currentTimeMillis()
                                 )
 

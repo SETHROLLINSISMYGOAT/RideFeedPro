@@ -4,7 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white">
+    android:background="@color/primary_dark">
 
     <!-- Content container (centered) -->
     <LinearLayout
@@ -24,7 +24,7 @@
             android:layout_height="wrap_content"
             android:text="@string/auth_welcome_back"
             android:textAppearance="?attr/textAppearanceHeadlineMedium"
-            android:textColor="@android:color/black"
+            android:textColor="@color/primary_light"
             android:textStyle="bold" />
 
         <TextView
@@ -33,33 +33,46 @@
             android:layout_marginTop="8dp"
             android:text="@string/auth_login_subtitle"
             android:textAppearance="?attr/textAppearanceBodyMedium"
-            android:textColor="#666666" />
+            android:textColor="#AAAAAA" />
 
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="32dp">
+            android:layout_marginTop="32dp"
+            android:backgroundTint="@color/primary_light"
+            app:boxBackgroundColor="#1A1A1A"
+            app:boxStrokeColor="@color/accent_blue"
+            app:hintTextColor="@color/accent_blue">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/email"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="@string/auth_email_hint"
-                android:inputType="textEmailAddress"/>
+                android:inputType="textEmailAddress"
+                android:textColor="@color/primary_light"
+                android:textColorHint="#888888"/>
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            app:endIconMode="password_toggle">
+            app:endIconMode="password_toggle"
+            android:backgroundTint="@color/primary_light"
+            app:boxBackgroundColor="#1A1A1A"
+            app:boxStrokeColor="@color/accent_blue"
+            app:hintTextColor="@color/accent_blue"
+            app:endIconTint="@color/accent_blue">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/password"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="@string/auth_password_hint"
-                android:inputType="textPassword"/>
+                android:inputType="textPassword"
+                android:textColor="@color/primary_light"
+                android:textColorHint="#888888"/>
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.button.MaterialButton
@@ -69,16 +82,23 @@
             android:layout_height="50dp"
             android:layout_marginTop="24dp"
             android:text="@string/auth_login"
-            android:textAllCaps="false" />
+            android:textAllCaps="false"
+            android:backgroundTint="@color/accent_blue"
+            android:textSize="16sp"
+            android:textStyle="bold" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/googleBtn"
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="50dp"
             android:layout_marginTop="16dp"
             android:text="@string/auth_continue_google"
-            android:textAllCaps="false" />
+            android:textAllCaps="false"
+            android:textColor="@color/primary_light"
+            app:strokeColor="@color/primary_light"
+            android:textSize="16sp"
+            android:textStyle="bold" />
 
     </LinearLayout>
 
@@ -90,7 +110,7 @@
         android:layout_height="wrap_content"
         android:text="@string/auth_go_signup"
         android:textSize="14sp"
-        android:textColor="@android:color/black"
+        android:textColor="@color/accent_blue"
         android:layout_marginBottom="20dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"

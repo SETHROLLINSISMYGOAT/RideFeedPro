@@ -5,6 +5,8 @@
     <!-- Main feed -->
     <string name="search_posts_hint">Search posts</string>
     <string name="action_create_post">Create post</string>
+    <string name="rider_mode">Rider Mode</string>
+    <string name="driver_mode">Driver Mode</string>
 
     <!-- Post item -->
     <string name="post_caption_placeholder">Caption</string>

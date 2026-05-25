@@ -2,6 +2,7 @@ package com.example.ridefeedpro.ui.auth
 import android.content.Intent
 import android.widget.Button
 import android.widget.EditText
+import android.widget.RadioGroup
 import android.widget.Toast
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
@@ -31,6 +32,7 @@ class SignupActivity : AppCompatActivity() {
         val email = findViewById<EditText>(R.id.email)
         val password = findViewById<EditText>(R.id.password)
         val signupBtn = findViewById<Button>(R.id.signupBtn)
+        val userTypeGroup = findViewById<RadioGroup>(R.id.userTypeGroup)
 
 
 
@@ -39,10 +41,9 @@ class SignupActivity : AppCompatActivity() {
 
         signupBtn.setOnClickListener {
 
-
-
             val em = email.text.toString().trim()
             val pw = password.text.toString().trim()
+            val userType = if (userTypeGroup.checkedRadioButtonId == R.id.driverRadio) "driver" else "rider"
 
             if (em.isEmpty() || pw.isEmpty()) {
                 Toast.makeText(this, "Enter all fields", Toast.LENGTH_SHORT).show()
@@ -55,7 +56,6 @@ class SignupActivity : AppCompatActivity() {
 
                     val firebaseUser = FirebaseAuth.getInstance().currentUser
 
-
                     if (firebaseUser == null) {
                         Toast.makeText(this, "User not found", Toast.LENGTH_SHORT).show()
                         return@signup
@@ -64,8 +64,9 @@ class SignupActivity : AppCompatActivity() {
                     val user = User(
                         uid = firebaseUser.uid,
                         email = firebaseUser.email ?: em,
-                        name = "User", // OR take from input field
+                        name = "User",
                         image = "",
+                        userType = userType,
                         createdAt = System.currentTimeMillis()
                     )
 

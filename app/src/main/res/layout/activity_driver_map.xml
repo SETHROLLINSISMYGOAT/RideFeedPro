@@ -1,11 +1,110 @@
-<FrameLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
+    <!-- MAP -->
     <org.osmdroid.views.MapView
         android:id="@+id/map"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"/>
+        android:layout_height="match_parent" />
+
+    <!-- BOTTOM CONTROL PANEL -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:background="@color/primary_light">
+
+        <!-- STATUS -->
+        <TextView
+            android:id="@+id/rideStatusText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Searching system nodes protocols for incoming dispatch travel bookings requests..."
+            android:textSize="14sp"
+            android:textColor="@color/text_dark"
+            android:layout_marginBottom="12dp" />
+
+        <!-- ACCEPT / REJECT ROW -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/acceptRideBtn"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="Accept Ride"
+                android:enabled="false"
+                android:visibility="gone"
+                app:backgroundTint="@color/accent_green" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/rejectRideBtn"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:text="Reject"
+                android:visibility="gone"
+                style="@style/Widget.Material3.Button.OutlinedButton" />
+
+        </LinearLayout>
+
+        <!-- UPDATE LOCATION -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/updateLocationBtn"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:text="Update Location"
+            style="@style/Widget.Material3.Button.OutlinedButton" />
+
+        <!-- COMPLETE RIDE -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/completeRideBtn"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:text="Complete Ride"
+            android:visibility="gone"
+            app:backgroundTint="@color/accent_green" />
+
+        <!-- CHAT -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/chatDriverBtn"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:text="Chat"
+            android:visibility="gone"
+            style="@style/Widget.Material3.Button.OutlinedButton" />
+
+        <!-- CANCEL -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/cancelRideDriverBtn"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:text="Cancel Ride"
+            android:visibility="gone"
+            app:backgroundTint="@color/design_default_color_error" />
+
+        <!-- BACK -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/backBtn"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:text="Back to Feed"
+            style="@style/Widget.Material3.Button.OutlinedButton" />
+
+    </LinearLayout>
 
 </FrameLayout>

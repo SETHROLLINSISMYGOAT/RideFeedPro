@@ -1,18 +1,73 @@
-<FrameLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
+    <!-- ================= MAP ================= -->
     <org.osmdroid.views.MapView
         android:id="@+id/map"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"/>
+        android:layout_height="match_parent" />
 
-    <Button
-        android:id="@+id/requestRideBtn"
+    <!-- ================= BOTTOM PANEL ================= -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Request Ride"
-        android:layout_gravity="bottom"/>
+        android:layout_gravity="bottom"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:background="@color/primary_light">
+
+        <!-- STATUS TEXT -->
+        <TextView
+            android:id="@+id/rideStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Request a ride to get started"
+            android:textSize="14sp"
+            android:textColor="@color/text_dark"
+            android:layout_marginBottom="12dp" />
+
+        <!-- REQUEST BUTTON -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/requestRideBtn"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="Request Ride"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:backgroundTint="@color/accent_blue" />
+
+        <!-- CANCEL BUTTON (hidden initially) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/cancelRideBtn"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="Cancel Ride"
+            android:layout_marginTop="8dp"
+            android:visibility="gone"
+            app:backgroundTint="@color/design_default_color_error" />
+
+        <!-- CHAT BUTTON (IMPORTANT FIXED ID) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/chatRiderBtn"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="Chat with Driver"
+            android:layout_marginTop="8dp"
+            android:visibility="gone"
+            style="@style/Widget.Material3.Button.OutlinedButton" />
+
+        <!-- BACK BUTTON -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/backBtn"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="Back to Feed"
+            android:layout_marginTop="8dp"
+            style="@style/Widget.Material3.Button.OutlinedButton" />
+
+    </LinearLayout>
 
 </FrameLayout>

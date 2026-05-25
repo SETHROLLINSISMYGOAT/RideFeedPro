@@ -3,7 +3,10 @@ package com.example.ridefeedpro.ui.post
 import android.net.Uri
 import android.os.Bundle
 import android.util.Log
-import android.widget.*
+import android.widget.Button
+import android.widget.EditText
+import android.widget.ImageView
+import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import com.example.ridefeedpro.R
@@ -16,7 +19,6 @@ import com.google.firebase.auth.FirebaseAuth
 class CreatePostActivity : AppCompatActivity() {
 
     private lateinit var imageUri: Uri
-
     private lateinit var repository: PostRepository
 
     private val launcher = registerForActivityResult(
@@ -47,27 +49,43 @@ class CreatePostActivity : AppCompatActivity() {
         }
 
         uploadBtn.setOnClickListener {
-
             val user = FirebaseAuth.getInstance().currentUser
-                ?: return@setOnClickListener
+            if (user == null) {
+                Toast.makeText(this, "User session not active", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
 
-            if (!::imageUri.isInitialized) {
+            if (!::imageUri.isInitialized || imageUri == Uri.EMPTY) {
                 Toast.makeText(this, "Select image first", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
+
+            uploadBtn.isEnabled = false
+            uploadBtn.text = "Uploading..."
 
             repository.createPostWithImage(
                 imageUri,
                 caption.text.toString(),
                 user.uid
             ) { success, error ->
+                uploadBtn.isEnabled = true
+                uploadBtn.text = "Upload post"
 
                 if (success) {
-                    Log.d("POST1", "Post created successfully")
-                    Toast.makeText(this, "Post uploaded", Toast.LENGTH_SHORT).show()
-                    finish()
+                    Log.d("POST_UPLOAD", "Post created successfully")
+                    Toast.makeText(this, "Post uploaded successfully!", Toast.LENGTH_SHORT).show()
+
+                    caption.text.clear()
+                    findViewById<ImageView>(R.id.previewImage).setImageDrawable(null)
+                    imageUri = Uri.EMPTY
+
+                    android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
+                        finish()
+                    }, 1000)
                 } else {
-                    Toast.makeText(this, error, Toast.LENGTH_SHORT).show()
+                    val errorMsg = error ?: "Upload failed - please try again"
+                    Log.e("POST_ERROR", errorMsg)
+                    Toast.makeText(this, errorMsg, Toast.LENGTH_LONG).show()
                 }
             }
         }

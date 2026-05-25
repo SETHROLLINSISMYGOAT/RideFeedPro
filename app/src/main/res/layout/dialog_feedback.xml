@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Rate performance metrics score directly securely:"
+        android:textSize="14sp"
+        android:layout_marginBottom="12dp"/>
+
+    <RatingBar
+        android:id="@+id/feedbackRatingBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:numStars="5"
+        android:stepSize="1.0"
+        android:layout_gravity="center"
+        android:layout_marginBottom="16dp"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Flag critical violations exceptions reports securely if applicable matching:"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp"/>
+
+    <RadioGroup
+        android:id="@+id/tagRadioGroup"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <RadioButton
+            android:id="@+id/tagCash"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Demanding Extra Cash / Fares Fraud Arguments Checks" />
+
+        <RadioButton
+            android:id="@+id/tagRash"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Rash Driving / Tracking Operational Safety Violations" />
+
+        <RadioButton
+            android:id="@+id/tagClean"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Vehicle Condition Cleanliness Standards Unsatisfactory" />
+    </RadioGroup>
+</LinearLayout>

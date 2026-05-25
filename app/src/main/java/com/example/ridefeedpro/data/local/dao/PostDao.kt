@@ -1,16 +1,19 @@
 package com.example.ridefeedpro.data.local.dao
-import androidx.room.*
+
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
 import com.example.ridefeedpro.data.local.entity.PostEntity
 
 @Dao
 interface PostDao {
+    @Query("SELECT * FROM posts ORDER BY timestamp DESC")
+    fun getPosts(): List<PostEntity>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertPosts(posts: List<PostEntity>)
-
-    @Query("SELECT * FROM posts ORDER BY timestamp DESC")
-    suspend fun getPosts(): List<PostEntity>
+    fun insertPosts(posts: List<PostEntity>)
 
     @Query("DELETE FROM posts")
-    suspend fun clearPosts()
+    fun clearPosts()
 }

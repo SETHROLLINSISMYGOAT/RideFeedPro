@@ -2,180 +2,63 @@ package com.example.ridefeedpro
 
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
+import android.view.View
 import android.widget.Button
-import android.widget.EditText
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.widget.addTextChangedListener
-import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
-import androidx.work.PeriodicWorkRequestBuilder
-import androidx.work.WorkManager
-import com.example.ridefeedpro.data.local.AppDatabase
-import com.example.ridefeedpro.data.model.Post
 import com.example.ridefeedpro.data.remote.FirestoreSource
-import com.example.ridefeedpro.data.remote.PostFirestoreSource
-import com.example.ridefeedpro.data.remote.StorageSource
-import com.example.ridefeedpro.data.repository.PostRepository
 import com.example.ridefeedpro.data.repository.UserRepository
-import com.example.ridefeedpro.ui.feed.PostAdapter
-import com.example.ridefeedpro.ui.post.CreatePostActivity
-import com.example.ridefeedpro.viewmodel.FeedSearchUiState
-import com.example.ridefeedpro.viewmodel.PostViewModel
-import com.example.ridefeedpro.viewmodel.SearchViewModel
+import com.example.ridefeedpro.ui.auth.LoginActivity
+import com.example.ridefeedpro.ui.driver.DriverMapActivity
+import com.example.ridefeedpro.ui.rider.RiderMapActivity
 import com.example.ridefeedpro.viewmodel.UserViewModel
-import com.example.ridefeedpro.worker.FeedSyncWorker
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.messaging.FirebaseMessaging
-import kotlinx.coroutines.launch
-import java.util.concurrent.TimeUnit
 
 class MainActivity : AppCompatActivity() {
 
-    private var isLoading = false
-
-    private lateinit var searchViewModel: SearchViewModel
-    private lateinit var postViewModel: PostViewModel
-    private lateinit var adapter: PostAdapter
-
-    private val userViewModel = UserViewModel(
-        UserRepository(FirestoreSource())
-    )
-
-    private val mainFeedPosts = mutableListOf<Post>()
-    private var searchQueryText = ""
+    private val userViewModel = UserViewModel(UserRepository(FirestoreSource()))
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        val riderBtn = findViewById<Button>(R.id.riderBtn)
+        val driverBtn = findViewById<Button>(R.id.driverBtn)
+        val logoutBtn = findViewById<Button>(R.id.logoutBtn)
 
-        val request = PeriodicWorkRequestBuilder<FeedSyncWorker>(
-            15,
-            TimeUnit.MINUTES
-        ).build()
-
-        WorkManager.getInstance(this)
-            .enqueue(request)
-
-
-        val db = AppDatabase.getDatabase(this)
-
-        postViewModel = PostViewModel(
-            PostRepository(
-                PostFirestoreSource(),
-                StorageSource(),
-                db.postDao()
-            )
-        )
-
-        searchViewModel = SearchViewModel(postViewModel.repo)
-
-
-        val recyclerView = findViewById<RecyclerView>(R.id.recyclerView)
-        recyclerView.layoutManager = LinearLayoutManager(this)
-
-        adapter = PostAdapter(mutableListOf())
-        recyclerView.adapter = adapter
-
-
-        val searchInput = findViewById<EditText>(R.id.searchInput)
-
-        searchInput.addTextChangedListener { text ->
-            searchQueryText = text?.toString().orEmpty()
-            searchViewModel.setQuery(searchQueryText)
+        logoutBtn.setOnClickListener {
+            FirebaseAuth.getInstance().signOut()
+            startActivity(Intent(this, LoginActivity::class.java))
+            finish()
         }
 
-
-        lifecycleScope.launch {
-            searchViewModel.searchUiState.collect { state ->
-                when (state) {
-                    FeedSearchUiState.ShowMainFeed ->
-                        adapter.updatePosts(mainFeedPosts.toList())
-
-                    is FeedSearchUiState.SearchResults ->
-                        adapter.updatePosts(state.posts)
-                }
-            }
+        riderBtn.setOnClickListener {
+            startActivity(Intent(this, RiderMapActivity::class.java))
         }
 
-
-        findViewById<Button>(R.id.createPostBtn).setOnClickListener {
-            startActivity(Intent(this, CreatePostActivity::class.java))
+        driverBtn.setOnClickListener {
+            startActivity(Intent(this, DriverMapActivity::class.java))
         }
-
 
         val firebaseUser = FirebaseAuth.getInstance().currentUser
         if (firebaseUser == null) {
-            Log.d("USER", "No user logged in")
+            startActivity(Intent(this, LoginActivity::class.java))
+            finish()
             return
         }
 
-        val uid = firebaseUser.uid
-
-        userViewModel.getUser(uid) { user, error ->
+        userViewModel.getUser(firebaseUser.uid) { user, _ ->
             if (user != null) {
-                Log.d("USER", user.name)
-            } else {
-                Log.d("USER", error ?: "User not found")
-            }
-        }
+                // Display real user profile status at top header bar configuration
 
 
-        postViewModel.getPostsSynced { posts ->
-            mainFeedPosts.clear()
-            mainFeedPosts.addAll(posts)
-
-            if (searchQueryText.isBlank()) {
-                adapter.updatePosts(posts)
-            }
-        }
-
-
-        recyclerView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
-            override fun onScrolled(rv: RecyclerView, dx: Int, dy: Int) {
-                super.onScrolled(rv, dx, dy)
-
-                val layoutManager = rv.layoutManager as LinearLayoutManager
-                val total = layoutManager.itemCount
-                val lastVisible = layoutManager.findLastVisibleItemPosition()
-
-                if (!isLoading && lastVisible >= total - 3) {
-                    isLoading = true
-
-                    postViewModel.getMorePosts { newPosts, _ ->
-                        adapter.addPosts(newPosts)
-                        mainFeedPosts.addAll(newPosts)
-                        isLoading = false
-                    }
+                if (user.userType == "rider") {
+                    // CRITICAL: Strictly clear out visibility paths into professional driver dashboards if logged in as a rider
+                    driverBtn.visibility = View.GONE
+                } else if (user.userType == "driver") {
+                    riderBtn.visibility = View.VISIBLE
+                    driverBtn.visibility = View.VISIBLE
                 }
-            }
-        })
-
-
-        FirebaseMessaging.getInstance().token
-            .addOnSuccessListener { token ->
-                Log.d("FCM_TOKEN", token)
-            }
-
-
-        postViewModel.listenPosts { posts ->
-            adapter.updatePosts(posts)
-        }
-    }
-
-
-
-    private fun retryUpload(
-        retries: Int = 3,
-        action: () -> Unit
-    ) {
-        try {
-            action()
-        } catch (e: Exception) {
-            if (retries > 0) {
-                retryUpload(retries - 1, action)
             }
         }
     }

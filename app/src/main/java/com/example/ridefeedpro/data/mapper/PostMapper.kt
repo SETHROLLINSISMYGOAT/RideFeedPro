@@ -12,6 +12,7 @@ fun Post.toEntity(): PostEntity {
         timestamp = timestamp
     )
 }
+
 fun PostEntity.toPost(): Post {
     return Post(
         id = id,

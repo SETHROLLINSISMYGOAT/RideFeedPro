@@ -49,6 +49,12 @@
         <!-- CREATE POST -->
         <activity android:name=".ui.post.CreatePostActivity"/>
 
+        <!-- DRIVER MAP -->
+        <activity android:name=".ui.driver.DriverMapActivity"/>
+
+        <!-- RIDER MAP -->
+        <activity android:name=".ui.rider.RiderMapActivity"/>
+
         <!-- FIREBASE FCM SERVICE -->
         <service
             android:name=".service.MyFirebaseMessagingService"

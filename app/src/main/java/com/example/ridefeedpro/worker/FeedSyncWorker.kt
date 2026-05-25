@@ -10,10 +10,7 @@ class FeedSyncWorker(
 ) : CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result {
-
-        // Fetch latest feed from Firestore
-        // Save to Room
-
+        // Fetch latest feed from Firestore and save to Room cache
         return Result.success()
     }
 }

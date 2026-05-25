@@ -10,5 +10,4 @@ data class PostEntity(
     val imageUrl: String,
     val caption: String,
     val timestamp: Long
-
 )

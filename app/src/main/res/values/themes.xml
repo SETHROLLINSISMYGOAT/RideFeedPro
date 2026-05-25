@@ -2,8 +2,20 @@
     <!-- Base application theme. -->
     <style name="Base.Theme.RideFeedPro" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/primary_dark</item>
+        <item name="colorSecondary">@color/accent_blue</item>
+        <item name="colorTertiary">@color/accent_green</item>
+        <item name="android:colorBackground">@color/bg_light</item>
+        <item name="android:textColorPrimary">@color/text_dark</item>
+        <item name="android:textColorSecondary">@color/text_light</item>
     </style>
 
     <style name="Theme.RideFeedPro" parent="Base.Theme.RideFeedPro" />
+    
+    <!-- Button style for Uber-like appearance -->
+    <style name="UberButton" parent="Widget.Material3.Button">
+        <item name="cornerRadius">8dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
 </resources>

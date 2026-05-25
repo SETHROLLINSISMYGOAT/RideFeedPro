@@ -14,8 +14,8 @@ class PostAdapter(private val list: MutableList<Post>) :
     RecyclerView.Adapter<PostAdapter.PostViewHolder>() {
 
     class PostViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val image = view.findViewById<ImageView>(R.id.postImage)
-        val caption = view.findViewById<TextView>(R.id.postCaption)
+        val image: ImageView = view.findViewById(R.id.postImage)
+        val caption: TextView = view.findViewById(R.id.postCaption)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PostViewHolder {
@@ -23,11 +23,13 @@ class PostAdapter(private val list: MutableList<Post>) :
             .inflate(R.layout.item_post, parent, false)
         return PostViewHolder(view)
     }
+
     fun updatePosts(newPosts: List<Post>) {
         list.clear()
         list.addAll(newPosts)
         notifyDataSetChanged()
     }
+
     fun addPosts(newPosts: List<Post>) {
         val start = list.size
         list.addAll(newPosts)
@@ -36,13 +38,17 @@ class PostAdapter(private val list: MutableList<Post>) :
 
     override fun onBindViewHolder(holder: PostViewHolder, position: Int) {
         val post = list[position]
-
         holder.caption.text = post.caption
 
-        Glide.with(holder.itemView.context)
-            .load(post.imageUrl)
-            .into(holder.image)
+        if (post.imageUrl.isNotEmpty()) {
+            Glide.with(holder.itemView.context)
+                .load(post.imageUrl)
+                .placeholder(android.R.color.darker_gray)
+                .into(holder.image)
+        } else {
+            holder.image.setImageResource(android.R.color.darker_gray)
+        }
     }
 
-    override fun getItemCount() = list.size
+    override fun getItemCount(): Int = list.size
 }

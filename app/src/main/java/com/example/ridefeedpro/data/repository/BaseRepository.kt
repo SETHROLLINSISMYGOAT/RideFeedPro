@@ -1,4 +1,3 @@
 package com.example.ridefeedpro.data.repository
 
-class BaseRepository {
-}
+open class BaseRepository
