@@ -46,9 +46,6 @@
         <!-- SIGNUP -->
         <activity android:name=".ui.auth.SignupActivity"/>
 
-        <!-- CREATE POST -->
-        <activity android:name=".ui.post.CreatePostActivity"/>
-
         <!-- DRIVER MAP -->
         <activity android:name=".ui.driver.DriverMapActivity"/>
 

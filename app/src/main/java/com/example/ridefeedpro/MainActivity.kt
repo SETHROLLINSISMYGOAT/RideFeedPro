@@ -49,14 +49,11 @@ class MainActivity : AppCompatActivity() {
 
         userViewModel.getUser(firebaseUser.uid) { user, _ ->
             if (user != null) {
-                // Display real user profile status at top header bar configuration
-
-
                 if (user.userType == "rider") {
-                    // CRITICAL: Strictly clear out visibility paths into professional driver dashboards if logged in as a rider
                     driverBtn.visibility = View.GONE
-                } else if (user.userType == "driver") {
                     riderBtn.visibility = View.VISIBLE
+                } else if (user.userType == "driver") {
+                    riderBtn.visibility = View.GONE
                     driverBtn.visibility = View.VISIBLE
                 }
             }
